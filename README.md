@@ -44,9 +44,7 @@ This project includes an `ops.sh` script that serves as a helper for accessing t
 
 ```sh
 app() {
-    cd /full/path/to/project
-    ./ops.sh ${*:-ps}
-    cd $OLDPWD
+    (cd /full/path/to/project && ./ops.sh "$@")
 }
 ```
 
