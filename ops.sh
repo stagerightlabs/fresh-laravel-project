@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 
-# Heavily borrowed from Cris Fidao and the "Shipping Docker" course
+# Heavily borrowed from Chris Fidao and the "Shipping Docker" course
 # https://serversforhackers.com/shipping-docker
+
+# Run from the project root so that docker compose can find its config
+cd "$(dirname "$0")" || exit 1
 
 COMPOSE="docker compose"
 
@@ -9,14 +12,7 @@ COMPOSE="docker compose"
 if [ $# -gt 0 ];then
 
     # Run the artisan console
-    if [ "$1" == "art" ]; then
-        shift 1
-        $COMPOSE exec \
-            php \
-            php artisan "$@"
-
-    # Run the artisan console
-    elif [ "$1" == "artisan" ]; then
+    if [ "$1" == "art" ] || [ "$1" == "artisan" ]; then
         shift 1
         $COMPOSE exec \
             php \
