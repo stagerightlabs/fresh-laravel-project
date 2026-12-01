@@ -6,6 +6,9 @@ services:
             - ./:/var/www/:cached
         ports:
             - 80:8000
+        depends_on:
+            postgres:
+                condition: service_healthy
 
     postgres:
         build:
@@ -16,8 +19,26 @@ services:
             - EDITOR=vim
             - POSTGRES_PASSWORD=secret
         volumes:
-            - pg-data:/var/lib/postgresql/data
+            - postgres-data:/var/lib/postgresql
             - ./docker/postgres/share:/var/lib/postgresql/share
+        healthcheck:
+            # Check over TCP: first-run setup only listens on the local socket
+            test:
+                [
+                    "CMD",
+                    "pg_isready",
+                    "-h",
+                    "127.0.0.1",
+                    "-U",
+                    "developer",
+                    "-d",
+                    "app_dev",
+                ]
+            interval: 5s
+            timeout: 3s
+            retries: 10
+            start_period: 30s
+            start_interval: 1s
 
     node:
         build:
@@ -34,4 +55,4 @@ services:
             - "${FORWARD_MAILPIT_DASHBOARD_PORT:-8025}:8025"
 
 volumes:
-    pg-data:
+    postgres-data:
