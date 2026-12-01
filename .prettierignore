@@ -7,4 +7,6 @@ public/
 .git
 **/.git
 package-lock.json
+pnpm-lock.yaml
+.pnpm-store/
 composer.lock

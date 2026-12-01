@@ -29,12 +29,12 @@ if [ $# -gt 0 ];then
             php \
             composer "$@"
 
-    # Run Yarn
-    elif [ "$1" == "yarn" ]; then
+    # Run pnpm
+    elif [ "$1" == "pnpm" ]; then
         shift 1
         $COMPOSE run --rm \
             node \
-            yarn "$@"
+            pnpm "$@"
 
     # Connect to the Postgres CLI
     elif [ "$1" == "psql" ]; then

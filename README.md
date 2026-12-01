@@ -15,7 +15,7 @@ This is my own preferred way to start a fresh Laravel project. It leverages some
 ## Features
 
 - Vite for asset management
-- Yarn for node dependency management
+- pnpm for node dependency management
 - Larastan and PHPStan for static analysis
 - Laravel Pint for PHP code formatting
 - Prettier for JavaScript and Blade code formatting
@@ -29,7 +29,7 @@ You can use this repository as a starting point for a new project:
 2. Remove the existing `.git` file and run `git init` to start with a fresh git history.
 3. Run `docker compose build` to build the local environment images.
 4. Install and update the PHP dependencies: `docker compose run --rm php composer update`.
-5. Install the node dependencies: `docker compose run --rm node yarn`.
+5. Install the node dependencies: `docker compose run --rm node pnpm install`.
 6. Optional: Add an entry to your hosts file for the local project domain.
 7. Spin up the containers: `docker compose up -d`.
 8. Run the database migrations: `docker compose exec php php artisan migrate`
@@ -59,8 +59,8 @@ project $ app composer format # Run Laravel Pint to format PHP code
 project $ app composer phpstan # Run PHPStan for static analysis
 project $ app composer test # Run the test suite
 project $ app psql app_dev # Drop into the postgres cli
-project $ app yarn add [package] # Add a node dependency with Yarn
-project $ app yarn format # Run a yarn script
+project $ app pnpm add [package] # Add a node dependency with pnpm
+project $ app pnpm format # Run a package script
 ```
 
 This script is easily extendible if you add more services to the docker environment.
