@@ -1,4 +1,4 @@
-FROM php:8.6-alpine
+FROM php:8.5-alpine
 
 LABEL maintainer="Ryan Durham <ryan@stagerightlabs.com>"
 
