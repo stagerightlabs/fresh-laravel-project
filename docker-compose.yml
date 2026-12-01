@@ -49,7 +49,7 @@ services:
             - 5173:5173
 
     mailpit:
-        image: "axllent/mailpit:latest"
+        image: "axllent/mailpit:v1.34.1"
         ports:
             - "${FORWARD_MAILPIT_PORT:-1025}:1025"
             - "${FORWARD_MAILPIT_DASHBOARD_PORT:-8025}:8025"
