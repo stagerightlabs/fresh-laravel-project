@@ -31,7 +31,7 @@ You can use this repository as a starting point for a new project:
 4. Install and update the PHP dependencies: `docker compose run --rm php composer update`.
 5. Install the node dependencies: `docker compose run --rm node pnpm install`.
 6. Optional: Add an entry to your hosts file for the local project domain.
-7. Spin up the containers: `docker compose up -d`.
+7. Spin up the containers: `docker compose up -d --wait`.
 8. Run the database migrations: `docker compose exec php php artisan migrate`
 
 You should now be able to view the project in a web browser.
