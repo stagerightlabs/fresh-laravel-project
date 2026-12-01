@@ -1,4 +1,4 @@
-FROM php:8.5-alpine
+FROM php:8.6-alpine
 
 LABEL maintainer="Ryan Durham <ryan@stagerightlabs.com>"
 
@@ -11,10 +11,10 @@ RUN deluser www-data && \
 
 # Install Alpine packages
 RUN apk add --no-cache --virtual build-deps autoconf g++ libtool make linux-headers && \
-    apk add --no-cache git libzip-dev postgresql-dev
+    apk add --no-cache git icu-data-full icu-dev libzip-dev oniguruma-dev postgresql-dev
 
 # Install PHP Extensions
-RUN docker-php-ext-install pdo pdo_pgsql pgsql zip
+RUN docker-php-ext-install intl mbstring pdo pdo_pgsql pgsql zip
 
 # Increase the default memory limit
 RUN echo 'memory_limit = 1096M' >> /usr/local/etc/php/conf.d/docker-php-memlimit.ini;
@@ -28,8 +28,10 @@ ENV PATH="$PATH:/usr/local/bin:/home/${NAME}/.composer/vendor/bin"
 # Ensure ~/.composer belongs to user
 RUN mkdir /home/${NAME}/.composer && chown -R ${NAME}:${NAME} /home/${NAME}
 
-# Install XDebug extension for code coverage support
-RUN pecl install xdebug && docker-php-ext-enable xdebug
+# Install XDebug extension for code coverage support, using PIE (PECL's successor)
+# 3.6.0alpha1 is the first Xdebug release that supports PHP 8.6
+COPY --from=ghcr.io/php/pie:bin /pie /usr/local/bin/pie
+RUN pie install xdebug/xdebug:3.6.0alpha1
 COPY xdebug.ini /usr/local/etc/php/conf.d
 
 # Clean up apk dependencies
